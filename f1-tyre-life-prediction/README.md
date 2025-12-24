@@ -20,6 +20,7 @@ A machine learning project to predict F1 tyre life based on historical race data
 │   └── visuals.py                    <-- For creating plots
 │
 ├── main.py                           <-- The main script to run everything
+├── app.py                            <-- Streamlit web interface
 ├── requirements.txt                  <-- Lists all project dependencies
 └── README.md                         <-- Project documentation
 ```
@@ -42,10 +43,22 @@ A machine learning project to predict F1 tyre life based on historical race data
 ## Usage
 
 ### Quick Start
-Run the complete pipeline with:
-```bash
-python main.py
-```
+
+1. **Train the model first** (if not already trained):
+   ```bash
+   python main.py
+   ```
+
+2. **Launch the Streamlit app**:
+   ```bash
+   streamlit run app.py
+   ```
+   
+   The app will open in your default web browser where you can:
+   - Input weather conditions and track parameters
+   - Select tyre compound
+   - Get real-time predictions on tyre life
+   - View pit stop recommendations
 
 ### Interactive Exploration
 Open the Jupyter notebook for interactive data exploration:
@@ -89,7 +102,8 @@ viz.plot_correlation_matrix(clean_data)
 ## Features
 
 - **Data Processing**: Automated data loading and cleaning
-- **Multiple Models**: Random Forest and Linear Regression implementations
+- **Multiple Models**: Linear Regression, Random Forest, XGBoost, and LightGBM implementations
+- **Interactive Web Interface**: Beautiful Streamlit frontend for real-time predictions
 - **Visualization**: Comprehensive plotting for data exploration and model evaluation
 - **Model Persistence**: Save and load trained models
 - **Modular Design**: Easy to extend and modify
